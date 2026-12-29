@@ -10,12 +10,18 @@ A small internet monitor for Windows, written in Rust. Downloads rise above the 
 
 ## Install
 
-The exe is not in this repository. [Build it](#build) first, then copy it next to the installer and run that:
+For 64-bit Windows 10 and 11 (tested on Windows 11). No admin rights needed.
 
-    copy target\release\tideline.exe .
-    powershell -ExecutionPolicy Bypass -File .\install.ps1
+1. Download `tideline-windows-x64.zip` from the [latest release](https://github.com/rajm012/tideline/releases/latest) and extract it.
+2. In the extracted folder, run:
 
-Add `-Uninstall` to remove it. Your usage history is kept.
+       powershell -ExecutionPolicy Bypass -File .\install.ps1
+
+You can also run `tideline.exe` directly, without installing. Either way it turns on "Start with Windows" the first time; the switch is in the dashboard.
+
+The app is not code-signed, so Windows may show a "Windows protected your PC" warning. Each release lists SHA-256 checksums so you can check your download.
+
+To remove it, run the same command with `-Uninstall` at the end. Your usage history is kept.
 
 ## What is counted
 
@@ -39,4 +45,10 @@ Needs Rust with the `x86_64-pc-windows-gnu` toolchain, plus `windres` on PATH fo
     cargo test
     cargo build --release
 
+To install your own build, copy `target\release\tideline.exe` next to `install.ps1` first.
+
 If the project's path is very long, set `CARGO_TARGET_DIR` to a short folder.
+
+## License
+
+[MIT](LICENSE). Licenses of the libraries built into the app are in [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt).
