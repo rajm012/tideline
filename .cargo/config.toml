@@ -1,0 +1,4 @@
+# Use the linker that ships with Rust, not another MinGW GCC found on PATH
+# (Strawberry Perl's, for one, produces programs that crash on start).
+[target.x86_64-pc-windows-gnu]
+rustflags = ["-Clink-self-contained=yes"]
